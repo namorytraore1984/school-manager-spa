@@ -1,0 +1,21 @@
+<nav>
+    @if (isSideBarOpen) { 
+    <ul #idSideBar class="sidebar">
+        <li (click)="toggleSideBar()"><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></a></li>
+        <li><a href="#">Accueil</a></li>
+        <li><a href="#">Inscription</a></li>
+        <li><a href="#">Liste des élèves</a></li>
+    </ul>
+    }
+    <ul class="topbar">
+        <li><a href="#">{{appName()}}</a></li>
+        @if (!isDisplayHamburgerMenu) {
+        <li><a href="#">Accueil</a></li>
+        <li><a href="#">Inscription</a></li>
+        <li><a href="#">Liste des élèves</a></li>
+        }
+        @if (isDisplayHamburgerMenu) {
+            <li (click)="toggleSideBar()" class="hamburger-menu"><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg></a></li>
+        }
+    </ul>
+</nav>
